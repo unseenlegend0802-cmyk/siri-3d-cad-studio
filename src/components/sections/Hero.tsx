@@ -45,7 +45,9 @@ export function Hero() {
               <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </a>
             <a
-              href="#stores"
+              href="https://cults3d.com/en/users/Siri_3DCAD/3d-models"
+              target="_blank"
+              rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 px-7 py-4 rounded-md border border-ember bg-background/40 backdrop-blur text-foreground font-medium hover:bg-primary/10 hover:border-primary transition-all"
             >
               <Store className="h-4 w-4" />

@@ -48,7 +48,7 @@ export const Route = createFileRoute("/")({
           name: "Siri3DCAD Studio",
           description,
           url: "/",
-          sameAs: ["https://cults3d.com/en/users/Siri3DCAD/3d-models"],
+          sameAs: ["https://cults3d.com/en/users/Siri_3DCAD/3d-models"],
         }),
       },
     ],

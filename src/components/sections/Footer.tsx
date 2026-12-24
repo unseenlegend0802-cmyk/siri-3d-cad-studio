@@ -27,7 +27,7 @@ export function Footer() {
           <p className="text-xs tracking-[0.2em] uppercase text-primary mb-3">Marketplace</p>
           <div className="space-y-3">
             <a
-              href="https://cults3d.com/en/users/Siri3DCAD/3d-models"
+              href="https://cults3d.com/en/users/Siri_3DCAD/3d-models"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-sm text-foreground hover:text-primary"

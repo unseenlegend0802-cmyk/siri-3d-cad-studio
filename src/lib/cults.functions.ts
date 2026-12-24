@@ -83,7 +83,7 @@ function normalize(r: RawCreation): CultsModel {
   return {
     slug: r.slug ?? "",
     name: r.name ?? "Untitled",
-    description: (r.description ?? "").trim(),
+    description: (r.description ?? "").trim().replace(/\*\*/g, ""),
     url: r.url ?? "",
     publishedAt: r.publishedAt ?? "",
     thumbnail: r.illustrationImageUrl ?? gallery[0] ?? "",

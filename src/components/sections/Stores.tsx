@@ -10,8 +10,8 @@ const stores = [
   {
     name: "Cults3D",
     desc: "Print-ready STL files for resin and FDM.",
-    href: "https://cults3d.com/en/users/Siri3DCAD/3d-models",
-    handle: "Siri3DCAD",
+    href: "https://cults3d.com/en/users/Siri_3DCAD/3d-models",
+    handle: "Siri_3DCAD",
   },
   {
     name: "CGTrader",

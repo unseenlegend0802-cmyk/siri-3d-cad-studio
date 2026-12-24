@@ -32,7 +32,7 @@ export function LatestModels({ models, error }: { models: CultsModel[]; error: s
                 : "New models will appear here the moment they are published on Cults3D."}
             </p>
             <a
-              href="https://cults3d.com/en/users/Siri3DCAD/3d-models"
+              href="https://cults3d.com/en/users/Siri_3DCAD/3d-models"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-md border border-ember bg-background/40 text-foreground hover:bg-primary/10 hover:border-primary transition-all"
