@@ -16,12 +16,10 @@ export const Route = createFileRoute("/auth")({
 
 function AuthPage() {
   const navigate = useNavigate();
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [info, setInfo] = useState<string | null>(null);
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => {
@@ -33,22 +31,10 @@ function AuthPage() {
     e.preventDefault();
     setBusy(true);
     setError(null);
-    setInfo(null);
     try {
-      if (mode === "signin") {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-        navigate({ to: "/admin", replace: true });
-      } else {
-        const { error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: { emailRedirectTo: window.location.origin + "/admin" },
-        });
-        if (error) throw error;
-        setInfo("Account created. You can sign in now.");
-        setMode("signin");
-      }
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      navigate({ to: "/admin", replace: true });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Authentication failed");
     } finally {
@@ -69,13 +55,9 @@ function AuthPage() {
 
         <div className="rounded-lg border border-ember bg-card/80 backdrop-blur-md p-8 shadow-ember">
           <p className="text-xs tracking-[0.3em] uppercase text-primary mb-2">— Studio Access</p>
-          <h1 className="font-display text-3xl mb-2">
-            {mode === "signin" ? "Sign in" : "Create admin account"}
-          </h1>
+          <h1 className="font-display text-3xl mb-2">Sign in</h1>
           <p className="text-sm text-muted-foreground mb-6">
-            {mode === "signin"
-              ? "Studio admins only. Sign in to manage Cults3D credentials."
-              : "First account created becomes the studio admin."}
+            Studio admins only. Sign in with your authorized studio account.
           </p>
 
           <form onSubmit={onSubmit} className="space-y-4">
@@ -110,35 +92,15 @@ function AuthPage() {
                 {error}
               </p>
             )}
-            {info && (
-              <p className="text-sm text-ember bg-primary/5 border border-ember rounded-md p-3">
-                {info}
-              </p>
-            )}
-
             <button
               type="submit"
               disabled={busy}
               className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-gradient-ember text-primary-foreground font-medium shadow-ember hover:scale-[1.01] transition-transform disabled:opacity-60"
             >
               {busy && <Loader2 className="h-4 w-4 animate-spin" />}
-              {mode === "signin" ? "Sign in" : "Create account"}
+              Sign in
             </button>
           </form>
-
-          <button
-            type="button"
-            onClick={() => {
-              setMode(mode === "signin" ? "signup" : "signin");
-              setError(null);
-              setInfo(null);
-            }}
-            className="mt-6 text-sm text-muted-foreground hover:text-primary transition-colors w-full text-center"
-          >
-            {mode === "signin"
-              ? "First time? Create the admin account →"
-              : "← Already have an account? Sign in"}
-          </button>
         </div>
       </div>
     </div>
