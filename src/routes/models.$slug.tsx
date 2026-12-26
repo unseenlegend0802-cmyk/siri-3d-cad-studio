@@ -41,13 +41,13 @@ function ModelImageGallery({
   const next = () => setIndex((i) => (i === slides.length - 1 ? 0 : i + 1));
 
   return (
-    <div className="space-y-3">
-      <div className="relative rounded-lg overflow-hidden bg-card border border-border">
+    <div className="w-full min-w-0 space-y-3">
+      <div className="relative w-full min-w-0 rounded-lg overflow-hidden bg-card border border-border">
         {current.kind === "image" ? (
           <img
             src={current.src}
             alt={`${name} — image ${index + 1}`}
-            className="w-full h-auto"
+            className="block h-auto w-full max-w-full"
             loading="eager"
           />
         ) : (
@@ -57,7 +57,7 @@ function ModelImageGallery({
             poster={current.poster || thumbnail || undefined}
             controls
             loop
-            className="w-full h-auto"
+            className="block h-auto w-full max-w-full"
           />
         )}
 
@@ -216,7 +216,7 @@ function ModelDetail() {
     <div className="relative min-h-screen bg-background text-foreground">
       <Embers />
       <SiriHeader />
-      <main className="relative z-10 pt-28 pb-24 px-6">
+      <main className="relative z-10 pt-28 pb-24 px-4 sm:px-6">
         <div className="mx-auto max-w-6xl">
           <Link
             to="/models"
@@ -226,16 +226,16 @@ function ModelDetail() {
             Back to catalog
           </Link>
 
-          <div className="grid lg:grid-cols-5 gap-10">
-            <div className="lg:col-span-3">
+          <div className="grid min-w-0 grid-cols-1 gap-10 lg:grid-cols-5">
+            <div className="min-w-0 lg:col-span-3">
               <ModelImageGallery name={m.name} thumbnail={m.thumbnail} gallery={m.gallery} videos={m.videos} />
             </div>
 
-            <aside className="lg:col-span-2">
+            <aside className="min-w-0 lg:col-span-2">
               <div className="sticky top-24 space-y-6">
                 <div>
                   <p className="text-xs tracking-[0.3em] uppercase text-primary mb-2">— {cat}</p>
-                  <h1 className="font-display text-3xl md:text-5xl mb-4">{m.name}</h1>
+                  <h1 className="break-words font-display text-3xl md:text-5xl mb-4">{m.name}</h1>
                   {m.priceFormatted && (
                     <p className="text-2xl text-ember font-display mb-4">{m.priceFormatted}</p>
                   )}
